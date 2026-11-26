@@ -1,0 +1,112 @@
+
+#include <stdio.h>
+
+#define MAX 100
+
+struct Fuel {
+    int sno;
+    float odometer;
+    float litres;
+};
+
+int main() {
+    struct Fuel f[MAX];
+    int count = 0;
+    int choice, search, i, found;
+
+    while (1) {
+
+        printf("\n====================================\n");
+        printf(" VEHICLE FUEL AND SERVICE LOG\n");
+        printf("====================================\n");
+
+        printf("1. Add Fuel Fill-up\n");
+        printf("2. View All Fill-ups\n");
+        printf("3. Search Fill-up by S.No.\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                if (count < MAX) {
+
+                    f[count].sno = count + 1;
+
+                    printf("Enter odometer reading: ");
+                    scanf("%f", &f[count].odometer);
+
+                    printf("Enter litres: ");
+                    scanf("%f", &f[count].litres);
+
+                    count++;
+
+                    printf("\nFuel fill-up added successfully!\n");
+
+                } else {
+                    printf("Record storage is full!\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0) {
+
+                    printf("\nNo records available.\n");
+
+                } else {
+
+                    printf("\n------ FUEL FILL-UP RECORDS ------\n");
+                    printf("S.No.\tOdometer\tLitres\n");
+
+                    for (i = 0; i < count; i++) {
+
+                        printf("%d\t%.2f\t\t%.2f\n",
+                               f[i].sno,
+                               f[i].odometer,
+                               f[i].litres);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter S.No. to search: ");
+                scanf("%d", &search);
+
+                found = 0;
+
+                for (i = 0; i < count; i++) {
+
+                    if (f[i].sno == search) {
+
+                        printf("\nRecord Found!\n");
+
+                        printf("S.No.: %d\n", f[i].sno);
+
+                        printf("Odometer Reading: %.2f km\n",
+                               f[i].odometer);
+
+                        printf("Litres: %.2f\n", f[i].litres);
+
+                        found = 1;
+                        break;
+                    }
+                }
+
+                if (found == 0) {
+                    printf("\nRecord not found!\n");
+                }
+                break;
+
+            case 4:
+                printf("\nThank you for using the system!\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
